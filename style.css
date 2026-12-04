@@ -1,0 +1,158 @@
+/* ── Reset & base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  transition: background-color 0.4s ease;
+}
+
+/* ── Main container ───────────────────────────────────────── */
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 48px 56px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  min-width: 320px;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ── Mode tints ───────────────────────────────────────────── */
+#app.mode-work {
+  background-color: #fff5f5;
+  box-shadow: 0 4px 24px rgba(220, 80, 80, 0.12);
+}
+
+#app.mode-break {
+  background-color: #f0fbf4;
+  box-shadow: 0 4px 24px rgba(50, 170, 100, 0.12);
+}
+
+/* ── Title ────────────────────────────────────────────────── */
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1f2328;
+  letter-spacing: 0.02em;
+}
+
+/* ── Mode buttons ─────────────────────────────────────────── */
+.mode-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.mode-buttons button {
+  padding: 8px 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #57606a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.mode-buttons button:hover {
+  border-color: #9ca3af;
+  color: #1f2328;
+}
+
+/* Active mode button — work */
+#app.mode-work .mode-buttons button#btn-work,
+.mode-buttons button#btn-work.active {
+  border-color: #e05252;
+  color: #ffffff;
+  background-color: #e05252;
+}
+
+/* Active mode button — break */
+#app.mode-break .mode-buttons button#btn-break,
+.mode-buttons button#btn-break.active {
+  border-color: #32aa64;
+  color: #ffffff;
+  background-color: #32aa64;
+}
+
+/* ── Timer display ────────────────────────────────────────── */
+#timer-display {
+  font-size: 5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #1f2328;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+#app.mode-work #timer-display {
+  color: #c0392b;
+}
+
+#app.mode-break #timer-display {
+  color: #27a65a;
+}
+
+/* ── Control buttons ──────────────────────────────────────── */
+.control-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.control-buttons button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.control-buttons button:hover {
+  opacity: 0.88;
+}
+
+.control-buttons button:active {
+  transform: scale(0.96);
+}
+
+#btn-start {
+  background-color: #3b82d4;
+  color: #ffffff;
+}
+
+#btn-pause {
+  background-color: #f5a623;
+  color: #ffffff;
+}
+
+#btn-reset {
+  background-color: #e5e7eb;
+  color: #1f2328;
+}
+
+/* ── Session counter ──────────────────────────────────────── */
+.session-counter {
+  font-size: 0.95rem;
+  color: #57606a;
+}
+
+.session-counter #session-count {
+  font-weight: 700;
+  color: #1f2328;
+}
